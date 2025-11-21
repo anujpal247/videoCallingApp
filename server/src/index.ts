@@ -3,6 +3,7 @@ import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import { PORT } from './config/server.config.js';
+import roomHandler from './handlers/roomHandler.js';
 
 const app = express();
 app.use(cors());
@@ -19,6 +20,7 @@ const io = new Server(server, {
 io.on('connection', (socket) => {
   console.log(`New User connected: ${socket.id}`);
 
+  roomHandler(socket);  // pass socket connection to room handler to create and join room
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.id}`);
   });
